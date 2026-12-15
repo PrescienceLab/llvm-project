@@ -157,3 +157,8 @@ def pause : RISCVBuiltin<"void()">;
 // XCV extensions.
 //===----------------------------------------------------------------------===//
 include "clang/Basic/BuiltinsRISCVXCV.td"
+
+//===----------------------------------------------------------------------===//
+// ValE (Value Exception) extensions.
+//===----------------------------------------------------------------------===//
+def guard : RISCVBuiltin<"void(uint64_t)">;
