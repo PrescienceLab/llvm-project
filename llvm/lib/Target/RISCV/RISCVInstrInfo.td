@@ -2246,6 +2246,27 @@ let Predicates = [HasStdExtZihintpause] in
 def : Pat<(int_riscv_pause), (FENCE 0x1, 0x0)>;
 
 //===----------------------------------------------------------------------===//
+// ValE (Value Exceptions)
+//===----------------------------------------------------------------------===//
+
+// Define the guard instruction and how the GUARD tablegen variable is turned
+// into an assembly instruction.
+// FIXME: GUARD is the same as ESTEP right now in everything other than name and
+// bit pattern (0b010).
+def GUARD : RVInstI<0b010, OPC_SYSTEM, (outs), (ins GPR:$rs1),
+            "guard", "$rs1">,
+            Sched<[WriteJmp]> {
+            // Sched<[]> {
+  // FIXME: These are here as placeholders to silence compiler output so we get
+  // more interesting compiler errors showing up.
+  let rs1 = 0;
+  let rd = 0;
+  let imm12 = 1;
+}
+
+def : Pat<(int_riscv_guard GPR:$rs1), (GUARD GPR:$rs1)>;
+
+//===----------------------------------------------------------------------===//
 // Standard extensions
 //===----------------------------------------------------------------------===//
 
