@@ -1304,6 +1304,12 @@ Value *CodeGenFunction::EmitRISCVBuiltinExpr(unsigned BuiltinID,
     return Builder.CreateCall(Fn, {});
   }
 
+  // ValE (Value Exception)
+  case RISCV::BI__builtin_riscv_guard: {
+    ID = Intrinsic::riscv_guard;
+    break;
+  }
+
   // XCValu
   case RISCV::BI__builtin_riscv_cv_alu_addN:
     ID = Intrinsic::riscv_cv_alu_addN;
